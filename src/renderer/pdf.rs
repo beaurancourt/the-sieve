@@ -113,7 +113,9 @@ pub struct PageGeometry {
 /// An outline entry (PDF bookmark) and the point it targets.
 #[derive(Debug, Clone, PartialEq)]
 pub struct OutlineEntry {
+    /// Heading text displayed for this outline entry.
     pub title: String,
+    /// Zero-based index of the page containing this outline entry.
     pub page_index: usize,
     /// Target x coordinate in PDF points.
     pub x: f32,
@@ -124,6 +126,7 @@ pub struct OutlineEntry {
 /// The rendered PDF together with the geometry the layout produced for it.
 #[derive(Debug, Clone)]
 pub struct RenderOutput {
+    /// Rendered PDF document bytes.
     pub pdf: Vec<u8>,
     /// Dimensions of each page, in page order.
     pub pages: Vec<PageGeometry>,
